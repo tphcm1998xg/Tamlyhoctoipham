@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tâm lý học tội phạm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+[hidden]{display:none!important}img{max-width:100%}
+/* theo mẫu của người dùng: nền chanh, viền đen, bóng cứng, khối pastel */
+:root{--bg:#e3f23c;--card:#fffcef;--fg:#16150f;--mut:#4c4a3c;--line:#16150f;--acc:#16150f;--soft:#f3f8b4;--pink:#ff8fbe;--peach:#ffb391;--mint:#8fe6c4;--blue:#9fd8ff;--lilac:#c9b8ff;--y:#fdee6a;--g:#a9ecc9;--p:#ffc0da;--ok:#135c3a;--okbg:#c4f2da;--no:#8c2045;--nobg:#ffd3e3;--fs:16px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0}
+body{background:var(--bg) radial-gradient(#16150f22 1px,transparent 1.3px) 0 0/18px 18px;color:var(--fg);font:var(--fs)/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:Anton,"Oswald",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.25;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--card);border:2px solid var(--line);padding:6px 14px;font-weight:600;font-size:.9rem;box-shadow:3px 3px 0 var(--line)}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}button:disabled{cursor:default;transform:none}
+:focus-visible{outline:3px solid #3b39d6;outline-offset:2px}
+.wrap,.in{max-width:1280px;margin:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}.wrap{padding-block:28px 48px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--fg);color:var(--card)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.brand{font:400 1.35rem Anton,Impact,sans-serif;color:var(--bg);text-transform:uppercase;background:none;border:0;box-shadow:none;padding:0}
+.top nav{display:flex;flex-wrap:wrap;gap:2px;flex:1;justify-content:flex-end}
+.top nav button,.top .tools button{background:none;border:0;box-shadow:none;color:var(--card);padding:6px 11px}.top nav button[aria-selected=true]{background:var(--bg);color:var(--fg)}
+.top .tools{display:flex}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr) 290px;gap:22px;align-items:start}.grid.nonotes{grid-template-columns:270px minmax(0,1fr)}.grid.full{grid-template-columns:minmax(0,1fr)}
+.panel,main{background:var(--card);border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);min-width:0}.panel{padding:16px}main{padding:28px clamp(16px,3vw,40px)}
+.grid.home main{background:none;border:0;box-shadow:none;padding:0}
+aside.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 96px);overflow:auto}
+input[type=search],textarea{width:100%;background:#fff;border:2px solid var(--line);padding:8px 10px;font-size:.92rem}textarea{min-height:200px;resize:vertical}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;align-items:center}.sub{color:var(--mut);font-size:.92rem;margin:4px 0 16px}
+.grp{font-weight:600;font-size:.82rem;margin:18px 0 8px;background:var(--mint);border:2px solid var(--line);padding:2px 8px}.grp.g1{background:var(--pink)}
+.nav{display:flex;gap:9px;width:100%;text-align:left;border:0;box-shadow:none;background:none;padding:7px 4px;font-weight:500;line-height:1.45}.nav:hover{transform:none;box-shadow:none;background:var(--soft)}
+.nav[aria-current=true]{background:var(--bg);font-weight:600}.num{flex:none;width:25px;height:25px;border:2px solid var(--line);font-size:.75rem;display:grid;place-items:center;background:#fff}
+main h2{font-size:2rem}.lhead,.read,.ex,.qbox,.keys,.essay,#subtabs,.foot{max-width:74ch;margin-inline:auto}
+#subtabs{margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.read h3{display:table;font-size:1.15rem;margin:26px 0 8px;background:var(--mint);border:2px solid var(--line);padding:1px 12px}.read h3:nth-of-type(4n+2){background:var(--pink)}.read h3:nth-of-type(4n+3){background:var(--blue)}.read h3:nth-of-type(4n){background:var(--lilac)}
+ul,ol{padding-left:22px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem;background:#fff}th,td{border:2px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--blue)}
+.ex,.qbox,.keys,.essay{border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:14px 20px;margin-top:24px}.ex{background:var(--peach)}.qbox{background:var(--blue)}.keys{background:var(--mint)}.essay{background:var(--lilac)}
+.q{margin:16px 0}.q p{margin:0 0 8px;font-weight:600}.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500}.opt:disabled{box-shadow:none}.opt.ok{background:var(--okbg);color:var(--ok);font-weight:600}.opt.no{background:var(--nobg);color:var(--no)}
+.why{font-size:.9rem;background:var(--card);border:2px solid var(--line);padding:6px 10px}
+mark{color:inherit;cursor:pointer}mark.y{background:var(--y)}mark.g{background:var(--g)}mark.p{background:var(--p)}
+#bar{position:fixed;z-index:20;display:flex;gap:8px;background:var(--card);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:8px}#bar[hidden]{display:none}#bar button{width:34px;height:34px;padding:0}
+.foot{justify-content:space-between;margin-top:28px}.saved{border-top:2px solid var(--line);padding:8px 0;font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:16px 0}
+.card{border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);background:#fff;padding:16px 18px;min-width:0}.card h3{font-size:1.25rem;margin:8px 0}.card a{color:var(--fg);font-weight:600}
+.card>small:first-child{display:inline-block;background:var(--mint);border:2px solid var(--line);padding:0 8px;font-weight:600}.card:nth-child(3n+2)>small:first-child{background:var(--pink)}.card:nth-child(3n)>small:first-child{background:var(--blue)}
+summary{cursor:pointer;font-weight:600}.flash{min-height:150px;width:100%;font-size:1rem}.flash.on{background:var(--lilac)}
+.tl{list-style:none;padding:0}.tl li{border-left:4px solid var(--line);padding:0 0 16px 18px}.tl b{background:var(--pink);padding:0 8px;margin-right:10px}
+/* trang chủ */
+.sec{margin:0 0 110px;scroll-margin-top:80px}
+.tag{display:inline-block;background:var(--fg);color:var(--card);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;transform:rotate(-2deg)}
+.hl{display:inline-block;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);padding:0 14px;background:var(--pink);transform:rotate(-1.5deg)}.hl.m{background:var(--mint);transform:rotate(1deg)}
+.sec>h2{font-size:clamp(2.2rem,4.5vw,3.6rem);margin:16px 0 14px}.lead{max-width:54ch;margin:0 0 30px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:8px;margin-bottom:60px}
+.hero h1{font-size:clamp(3.4rem,7.5vw,6.2rem);line-height:1.18;margin:16px 0}
+.big{background:var(--pink)!important;color:var(--fg)}
+.cta{font-size:1rem;padding:11px 22px;background:var(--pink)}
+.poster{background:var(--peach);border:3px solid var(--line);box-shadow:7px 7px 0 var(--line);padding:24px;transform:rotate(1.5deg)}.poster h2{font-size:2.7rem}
+.poster p{background:#fff;border:2px solid var(--line);padding:10px 14px;font-weight:600}.poster p span{background:var(--mint)}
+.stats{display:flex;gap:10px}.stats div{flex:1;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);text-align:center;padding:8px;font-size:.82rem;font-weight:600;background:var(--mint)}.stats div:nth-child(2){background:var(--blue)}.stats div:nth-child(3){background:var(--lilac)}.stats b{display:block;font:400 2.2rem/1.2 Anton,Impact,sans-serif}
+.marquee{background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:0 -12px 80px;padding:8px 0;font:400 1.5rem/1.5 Anton,Impact,sans-serif;text-transform:uppercase}
+.marquee div{display:inline-block;animation:run 30s linear infinite}.marquee i{color:var(--pink);font-style:normal;padding:0 18px}@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.box{border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);background:var(--mint);min-width:0}.c1{background:var(--blue)}.c2{background:var(--pink)}.c3{background:var(--lilac)}
+.stage>button{display:block;width:100%;text-align:left;background:none;border:0;box-shadow:none;padding:14px 16px}.stage>button:hover{transform:none;box-shadow:none}.stage>button .disp{display:block;font-size:1.7rem}
+.stage .body{background:var(--card);border-top:3px solid var(--line);padding:14px;font-size:.9rem}
+.task button{font-size:.75rem;padding:1px 8px;margin-top:4px}
+.task{display:flex;gap:8px;background:var(--bg);border:2px solid var(--line);padding:8px;margin-top:8px;font-weight:600;font-size:.85rem;cursor:pointer}
+progress{width:100%;height:10px;accent-color:var(--fg)}
+.topic{background:var(--card);display:flex;flex-direction:column}.topic header{display:flex;justify-content:space-between;background:var(--mint);border-bottom:3px solid var(--line);padding:6px 14px;font-weight:600;font-size:.8rem;text-transform:uppercase}.topic header.c1{background:var(--blue)}.topic header.c2{background:var(--pink)}
+.topic div{padding:14px;flex:1}.topic h3,.book h3{font-size:1.5rem;margin:4px 0 8px}
+.book{background:var(--card);padding:18px}.book small{font-weight:600}.book .lb{display:inline-block;border:2px solid var(--line);background:var(--mint);padding:0 8px;font-size:.75rem;text-transform:uppercase}.book .k1{background:var(--pink)}.book .k2{background:var(--blue)}
+.job{padding:16px}.job b{display:inline-block;background:var(--fg);color:var(--card);padding:0 9px}.job h3{font-size:1.9rem;margin:10px 0}
+.quote{background:var(--fg);color:var(--card);box-shadow:8px 8px 0 var(--pink);padding:38px 40px}.quote blockquote{margin:18px 0;color:var(--bg);font:400 clamp(1.8rem,4vw,3rem)/1.35 Anton,Impact,sans-serif;text-transform:uppercase}.quote cite{display:block;text-align:right;color:var(--pink);font-size:.85rem}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--pink);padding:30px 40px}.end h2{font-size:2.5rem}.end button{background:var(--bg)}
+.prog{font-weight:600;margin-top:16px}
+footer{border-top:2px solid var(--line);font-size:.85rem;font-weight:600}footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:16px}
+@media(max-width:1050px){.grid,.grid.nonotes{grid-template-columns:230px minmax(0,1fr)}.grid.full{grid-template-columns:minmax(0,1fr)}#right{grid-column:1/-1;position:static}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid,.grid.nonotes,.hero,.four,.three{grid-template-columns:minmax(0,1fr)}aside.panel{position:static;max-height:320px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><button class="brand" id="logo">Tâm lý tội phạm</button><nav id="tabs"></nav><div class="tools"><button id="tnote">Ẩn ghi chú</button><button id="small" aria-label="Chữ nhỏ hơn">A−</button><button id="big" aria-label="Chữ lớn hơn">A+</button></div></div></div>
+<div class="wrap"><div class="grid" id="grid">
+<aside class="panel" id="left"><input type="search" id="find" placeholder="Tìm bài, khái niệm…" aria-label="Tìm kiếm"><div id="nav"></div></aside>
+<main id="main"></main>
+<aside class="panel" id="right"><div class="tabs" id="ntabs"></div><p class="sub" id="nhint"></p><div id="nbody"></div></aside>
+</div></div>
+<footer><div class="in"><span>Tâm lý học tội phạm · Trang học tập</span><span>Nội dung dùng để học, không thay thế tư vấn chuyên môn.</span></div></footer>
+<div id="bar" hidden><button data-c="y" style="background:var(--y)" aria-label="Tô vàng"></button><button data-c="g" style="background:var(--g)" aria-label="Tô xanh"></button><button data-c="p" style="background:var(--p)" aria-label="Tô hồng"></button></div>
+<script>
+// q: [câu hỏi, [lựa chọn], chỉ số đúng, giải thích]
+const L=[
+{lv:0,t:"Tâm lý học tội phạm là gì?",s:"Khái niệm, đối tượng nghiên cứu, lịch sử",
+body:`<h3>Định nghĩa</h3><p>Tâm lý học tội phạm nghiên cứu suy nghĩ, cảm xúc, động cơ và hành vi của người phạm tội, cùng các điều kiện làm hành vi ấy hình thành, duy trì hoặc chấm dứt.</p>
+<h3>Phân biệt với các ngành gần</h3><div class="tw"><table><tr><th>Ngành</th><th>Câu hỏi trọng tâm</th></tr><tr><td>Tâm lý học tội phạm</td><td>Vì sao một người phạm tội?</td></tr><tr><td>Tâm lý học pháp y</td><td>Tâm lý học giúp gì cho tòa án (giám định, đánh giá năng lực)?</td></tr><tr><td>Tội phạm học</td><td>Tội phạm phân bố và biến động ra sao trong xã hội?</td></tr></table></div>
+<h3>Mốc lịch sử</h3><ul><li><b>1764</b>: Beccaria, <i>Về tội phạm và hình phạt</i>, coi con người có lý trí; hình phạt cần tương xứng và chắc chắn.</li><li><b>1876</b>: Lombroso đề xuất “tội phạm bẩm sinh” nhận diện qua hình thể. Quan điểm này <b>đã bị bác bỏ</b>, tiêu biểu qua nghiên cứu của Goring (1913).</li><li><b>1908</b>: Münsterberg, <i>On the Witness Stand</i>, đưa tâm lý học vào phòng xử án.</li></ul>
+<h3>Hai yếu tố cấu thành thường được nhắc</h3><p><b>Actus reus</b> là hành vi khách quan; <b>mens rea</b> là trạng thái tinh thần có lỗi. Đây là thuật ngữ của hệ thống thông luật. Luật Việt Nam diễn đạt qua mặt khách quan và mặt chủ quan của tội phạm.</p>`,
+ex:["Hai người cùng làm vỡ tủ kính cửa hàng. Người thứ nhất trượt chân ngã vào. Người thứ hai cố ý ném đá để lấy đồ.",["Khác biệt chính giữa hai trường hợp là gì?",["Giá trị tủ kính","Trạng thái tinh thần (lỗi)","Thời điểm xảy ra","Tuổi của chủ cửa hàng"],1,"Hậu quả giống nhau nhưng ý chí và mục đích khác nhau. Đó là mặt chủ quan."]],
+quiz:[["Câu hỏi trọng tâm của tâm lý học tội phạm là gì?",["Vì sao con người phạm tội","Cách soạn thảo luật","Cách xây trại giam","Cách lấy dấu vân tay"],0,"Ngành tập trung vào động cơ và quá trình tâm lý."],["Quan điểm “tội phạm bẩm sinh” của Lombroso hiện nay",["Được công nhận hoàn toàn","Là cơ sở xét xử","Đã bị bác bỏ","Chỉ đúng với nam giới"],2,"Dữ liệu so sánh không ủng hộ các dấu hiệu hình thể."],["Beccaria nhấn mạnh hình phạt cần",["Càng nặng càng tốt","Tương xứng và chắc chắn","Tùy ý thẩm phán","Công khai để làm nhục"],1,"Ông thuộc trường phái cổ điển."]]},
+
+{lv:0,t:"Cách tiếp cận sinh học",s:"Gen, não bộ và tương tác với môi trường",
+body:`<h3>Ý chính</h3><p>Sinh học có thể làm <b>tăng hoặc giảm nguy cơ</b>, nhưng không định sẵn một người sẽ phạm tội. Không tồn tại “gen tội phạm”.</p>
+<h3>Các hướng nghiên cứu</h3><ul><li><b>Di truyền</b>: nghiên cứu sinh đôi và con nuôi cho thấy hành vi chống đối xã hội có phần chịu ảnh hưởng di truyền.</li><li><b>Vỏ não trước trán</b>: liên quan kiểm soát xung động và lập kế hoạch. Trường hợp Phineas Gage (1848) thay đổi tính cách sau chấn thương thường được dẫn lại.</li><li><b>Hạch hạnh nhân</b>: tham gia xử lý sợ hãi và nhận diện đe dọa.</li></ul>
+<h3>Tương tác gen và môi trường</h3><p>Caspi và cộng sự (2002) nhận thấy ở nam giới, biến thể MAOA hoạt tính thấp làm tăng nguy cơ hành vi chống đối xã hội <b>chủ yếu khi</b> người đó từng bị ngược đãi thời thơ ấu.</p>`,
+ex:["Hai anh em sinh đôi cùng trứng được nuôi ở hai gia đình khác nhau. Một người lớn lên trong môi trường ổn định, không vi phạm. Người kia chịu bạo hành kéo dài và nhiều lần gây rối.",["Kết luận phù hợp nhất là gì?",["Gen quyết định tất cả","Môi trường cũng có vai trò đáng kể","Di truyền không tồn tại","Sinh đôi không thể nghiên cứu"],1,"Cùng bộ gen nhưng kết quả khác nhau cho thấy môi trường có ảnh hưởng. Một cặp đơn lẻ chưa đủ để kết luận chung."]],
+quiz:[["Phát biểu nào đúng?",["Có một gen gây tội phạm","Yếu tố sinh học làm thay đổi nguy cơ, không định đoạt","Não không liên quan hành vi","Chỉ môi trường có vai trò"],1,"Nguy cơ là xác suất, chịu nhiều yếu tố."],["Vùng não gắn nhiều với kiểm soát xung động là",["Tiểu não","Thùy chẩm","Vỏ não trước trán","Hành não"],2,"Đây là vùng của chức năng điều hành."],["Nghiên cứu của Caspi (2002) minh họa",["Tương tác gen và môi trường","Thuyết dán nhãn","Cửa sổ vỡ","Điều tra hiện trường"],0,"Ảnh hưởng của gen phụ thuộc trải nghiệm ngược đãi."]]},
+
+{lv:0,t:"Cách tiếp cận tâm lý cá nhân",s:"Phân tâm, nhân cách, học tập, đạo đức",
+body:`<h3>Phân tâm học</h3><p>Freud và những người kế thừa liên hệ hành vi lệch chuẩn với xung đột vô thức và siêu tôi phát triển không cân bằng. Giá trị lịch sử cao nhưng khó kiểm chứng.</p>
+<h3>Thuyết nhân cách của Eysenck</h3><p>Ba chiều: hướng ngoại, nhiễu tâm và loạn tâm tính (PEN). Bằng chứng ủng hộ không đồng đều.</p>
+<h3>Học tập xã hội (Bandura)</h3><p>Con người học qua quan sát, bắt chước và củng cố. Thí nghiệm búp bê Bobo (1961) cho thấy trẻ bắt chước hành vi gây hấn của người lớn.</p>
+<h3>Phát triển đạo đức (Kohlberg)</h3><ul><li><b>Tiền quy ước</b>: tránh phạt, tìm lợi.</li><li><b>Quy ước</b>: theo kỳ vọng và luật lệ.</li><li><b>Hậu quy ước</b>: dựa trên nguyên tắc đạo đức phổ quát.</li></ul>`,
+ex:["Một thiếu niên thấy anh họ đánh người rồi được bạn bè tán thưởng. Vài tuần sau em cũng gây sự để được chú ý.",["Lý thuyết nào giải thích phù hợp nhất?",["Học tập xã hội","Tội phạm bẩm sinh","Phản xạ tủy sống","Giám định pháp y"],0,"Có đủ quan sát, mô hình và phần thưởng gián tiếp."]],
+quiz:[["Thí nghiệm búp bê Bobo gắn với",["Freud","Bandura","Lombroso","Merton"],1,"Đây là thí nghiệm nền tảng của học tập qua quan sát."],["Người không trộm chỉ vì sợ bị bắt đang ở mức",["Tiền quy ước","Quy ước","Hậu quy ước","Không xác định được mức nào"],0,"Động cơ là tránh hình phạt."],["Điểm yếu thường nêu của phân tâm học là",["Quá nhiều số liệu","Khó kiểm chứng thực nghiệm","Chỉ dùng cho động vật","Phủ nhận vô thức"],1,"Khái niệm vô thức khó đo lường."]]},
+
+{lv:0,t:"Cách tiếp cận xã hội",s:"Căng thẳng, liên kết, dán nhãn, tình huống",
+body:`<h3>Các lý thuyết lớn</h3><div class="tw"><table><tr><th>Lý thuyết</th><th>Ý chính</th></tr><tr><td>Căng thẳng (Merton, 1938)</td><td>Mục tiêu xã hội đề cao nhưng phương tiện hợp pháp bị hạn chế.</td></tr><tr><td>Liên kết khác biệt (Sutherland)</td><td>Hành vi phạm tội được học trong nhóm thân thiết.</td></tr><tr><td>Kiểm soát xã hội (Hirschi, 1969)</td><td>Bốn mối ràng buộc: gắn bó, cam kết, tham gia, niềm tin.</td></tr><tr><td>Dán nhãn (Becker)</td><td>Bị gọi là “kẻ hư” có thể khiến người ta sống theo nhãn đó.</td></tr><tr><td>Hoạt động thường nhật (Cohen và Felson, 1979)</td><td>Cần người có động cơ, mục tiêu phù hợp và thiếu người bảo vệ.</td></tr><tr><td>Cửa sổ vỡ (Wilson và Kelling, 1982)</td><td>Mất trật tự nhỏ không được xử lý có thể khuyến khích vi phạm lớn hơn. Bằng chứng còn tranh luận.</td></tr></table></div>`,
+ex:["Một con hẻm không đèn, không người qua lại. Xe máy đắt tiền để ngoài cửa qua đêm và bị lấy mất.",["Theo thuyết hoạt động thường nhật, biện pháp nào tác động vào “người bảo vệ”?",["Lắp đèn, camera và có người trông coi","Đổi màu xe","Đo IQ người dân","Tăng số trang biên bản"],0,"Giám sát làm giảm cơ hội phạm tội."]],
+quiz:[["Ba yếu tố của thuyết hoạt động thường nhật gồm người có động cơ, mục tiêu phù hợp và",["Thiếu người bảo vệ","Gen đặc biệt","Trời mưa","Thu nhập cao"],0,"Ba yếu tố gặp nhau về không gian và thời gian."],["“Gắn bó, cam kết, tham gia, niềm tin” thuộc về",["Merton","Hirschi","Becker","Kohlberg"],1,"Đây là bốn ràng buộc xã hội."],["Thanh niên bị gọi là “đồ tù” mãi rồi bỏ cuộc, quay lại nhóm cũ. Đó là",["Dán nhãn","Cửa sổ vỡ","Phân tâm","Lựa chọn hợp lý"],0,"Nhãn xã hội ảnh hưởng đến tự nhận thức."]]},
+
+{lv:0,t:"Động cơ, lựa chọn và tự biện minh",s:"Lựa chọn hợp lý, trung hòa hóa",
+body:`<h3>Lựa chọn hợp lý</h3><p>Cornish và Clarke cho rằng người phạm tội thường cân nhắc lợi ích, công sức và rủi ro, dù sự cân nhắc đó bị giới hạn bởi thời gian, cảm xúc và thông tin.</p>
+<h3>Gây hấn công cụ và gây hấn phản ứng</h3><ul><li><b>Công cụ</b>: có tính toán, nhằm đạt một lợi ích.</li><li><b>Phản ứng</b>: bộc phát khi cảm thấy bị khiêu khích hay đe dọa.</li></ul>
+<h3>Năm kỹ thuật trung hòa (Sykes và Matza, 1957)</h3><ol><li>Phủ nhận trách nhiệm</li><li>Phủ nhận thiệt hại</li><li>Phủ nhận nạn nhân</li><li>Lên án người lên án</li><li>Viện dẫn lòng trung thành cao hơn</li></ol>`,
+ex:["Một nhân viên lấy tiền quỹ và nói: “Công ty lãi lớn, mất chừng này có ai bị sao đâu”.",["Đây là kỹ thuật trung hòa nào?",["Phủ nhận thiệt hại","Lên án người lên án","Lòng trung thành","Phủ nhận trách nhiệm"],0,"Người này cho rằng hành vi không gây hại thực sự."]],
+quiz:[["Đánh người vì bị xúc phạm và mất bình tĩnh là gây hấn",["Công cụ","Phản ứng","Có tổ chức","Gián tiếp"],1,"Cảm xúc bộc phát sau khiêu khích."],["“Tôi làm vì anh em trong nhóm” là",["Lòng trung thành cao hơn","Phủ nhận nạn nhân","Phủ nhận thiệt hại","Phân tâm"],0,"Đặt trung thành nhóm lên trên pháp luật."],["Theo lựa chọn hợp lý, cách phòng ngừa hữu hiệu là",["Tăng công sức và rủi ro, giảm lợi ích","Bỏ mọi giám sát","Chỉ dựa vào gen","Giữ bí mật luật"],0,"Đây là cơ sở của phòng ngừa tình huống."]]},
+
+{lv:1,t:"Rối loạn nhân cách và thái nhân cách",s:"ASPD, PCL-R, bệnh tâm thần và bạo lực",
+body:`<h3>Rối loạn nhân cách chống đối xã hội (ASPD)</h3><p>Theo DSM-5, chỉ chẩn đoán khi từ đủ <b>18 tuổi</b>, có biểu hiện rối loạn hành vi khởi phát trước 15 tuổi, và có kiểu hành vi kéo dài coi thường quyền của người khác.</p>
+<h3>Thái nhân cách (psychopathy)</h3><p>Không phải một chẩn đoán riêng trong DSM-5. Thường được đánh giá bằng <b>PCL-R</b> của Hare: 20 mục, tổng 0–40 điểm, ngưỡng 30 thường dùng ở Bắc Mỹ. Đặc trưng gồm thiếu đồng cảm, không hối hận, thao túng, bốc đồng.</p>
+<h3>Cần tránh ngộ nhận</h3><ul><li>Phần lớn người mắc bệnh tâm thần <b>không</b> bạo lực, và họ còn dễ trở thành nạn nhân.</li><li>Chỉ người được đào tạo mới được đánh giá và chẩn đoán.</li></ul>
+<h3>Liên hệ pháp luật Việt Nam</h3><p>Điều 21 Bộ luật Hình sự 2015 quy định người thực hiện hành vi nguy hiểm khi mất khả năng nhận thức hoặc điều khiển hành vi do bệnh thì không phải chịu trách nhiệm hình sự. Việc này dựa trên giám định. Hãy đối chiếu văn bản hiện hành khi áp dụng.</p>`,
+ex:["Một người 16 tuổi nhiều lần trốn học, đánh bạn, phá đồ. Người nhà đọc trên mạng và kết luận em mắc ASPD.",["Nhận định nào đúng?",["Kết luận đúng","Chưa thể chẩn đoán ASPD vì chưa đủ 18 tuổi","Em chắc chắn là thái nhân cách","Không cần đánh giá gì"],1,"Ở tuổi này cần chuyên gia đánh giá, có thể xem xét rối loạn hành vi."]],
+quiz:[["PCL-R dùng để đánh giá",["Trí nhớ","Đặc điểm thái nhân cách","Chiều cao","Năng khiếu"],1,"Công cụ do Hare phát triển."],["Điều kiện tuổi để chẩn đoán ASPD là",["Từ 12","Từ 15","Từ 18","Không giới hạn"],2,"Và có rối loạn hành vi trước 15 tuổi."],["Phát biểu đúng về bệnh tâm thần",["Ai mắc cũng nguy hiểm","Đa số không bạo lực","Luôn được miễn trách nhiệm","Không liên quan giám định"],1,"Miễn trách nhiệm phụ thuộc khả năng nhận thức, điều khiển hành vi."]]},
+
+{lv:1,t:"Quỹ đạo phát triển và yếu tố nguy cơ",s:"Moffitt, nguy cơ và bảo vệ",
+body:`<h3>Phân loại của Moffitt (1993)</h3><ul><li><b>Chỉ ở tuổi vị thành niên</b>: phổ biến hơn, gắn với áp lực bạn bè và mong muốn tự lập, thường giảm khi trưởng thành.</li><li><b>Kéo dài suốt đời</b>: ít hơn, khởi phát sớm, liên quan khó khăn thần kinh tâm lý và môi trường bất lợi.</li></ul>
+<h3>Đường cong tuổi và tội phạm</h3><p>Tỷ lệ phạm tội thường tăng ở tuổi thiếu niên, đạt đỉnh rồi giảm dần.</p>
+<h3>Yếu tố nguy cơ và yếu tố bảo vệ</h3><div class="tw"><table><tr><th>Nguy cơ</th><th>Bảo vệ</th></tr><tr><td>Bạo hành, bỏ mặc</td><td>Ít nhất một người lớn đáng tin</td></tr><tr><td>Bạn bè chống đối</td><td>Gắn bó với trường học</td></tr><tr><td>Lạm dụng chất</td><td>Kỹ năng điều tiết cảm xúc</td></tr></table></div>`,
+ex:["Một học sinh ngoan đến 15 tuổi thì theo nhóm bạn đua xe. Đến 20 tuổi, có việc làm, em không còn vi phạm.",["Quỹ đạo nào phù hợp hơn?",["Chỉ ở tuổi vị thành niên","Kéo dài suốt đời","Thái nhân cách","Không phân loại được vì có việc làm"],0,"Khởi phát muộn và chấm dứt khi trưởng thành."]],
+quiz:[["Nhóm kéo dài suốt đời thường",["Khởi phát sớm","Chiếm đa số","Chỉ xuất hiện sau 30 tuổi","Không liên quan môi trường"],0,"Vấn đề hành vi xuất hiện từ nhỏ."],["Đâu là yếu tố bảo vệ?",["Bỏ mặc","Người lớn đáng tin cậy","Bạn bè chống đối","Lạm dụng rượu"],1,"Quan hệ nâng đỡ làm giảm nguy cơ."],["Có yếu tố nguy cơ nghĩa là",["Chắc chắn phạm tội","Xác suất cao hơn, không tất định","Đã có tội","Không thể can thiệp"],1,"Yếu tố bảo vệ và can thiệp có thể thay đổi kết quả."]]},
+
+{lv:1,t:"Nhân chứng và trí nhớ",s:"Sai lệch ký ức, nhận dạng, phỏng vấn nhận thức",
+body:`<h3>Trí nhớ có tính tái dựng</h3><p>Ký ức không phải bản ghi hình. Loftus và Palmer (1974) cho người xem phim va chạm xe: câu hỏi dùng từ “đâm sầm” khiến họ ước lượng tốc độ cao hơn so với từ “chạm”.</p>
+<h3>Yếu tố làm giảm độ chính xác</h3><ul><li>Căng thẳng cao, quan sát ngắn, ánh sáng kém</li><li><b>Tập trung vào vũ khí</b></li><li>Nhận dạng người khác chủng tộc</li><li>Thông tin sai nghe được sau sự việc</li></ul>
+<h3>Thực hành tốt</h3><p><b>Phỏng vấn nhận thức</b> (Fisher và Geiselman): tái hiện bối cảnh, kể mọi chi tiết, thay đổi thứ tự và góc nhìn. Khi nhận dạng, người tổ chức không nên biết ai là nghi phạm và phải nói rõ thủ phạm có thể không có trong hàng.</p>
+<p>Theo Innocence Project, nhận dạng sai góp mặt trong phần lớn các vụ được minh oan nhờ ADN tại Mỹ.</p>`,
+ex:["Điều tra viên hỏi: “Người đàn ông cầm con dao màu đen chạy hướng nào?” dù nhân chứng chưa hề nhắc đến dao.",["Vấn đề của câu hỏi này là gì?",["Câu hỏi quá ngắn","Câu hỏi dẫn dắt, có thể cài thông tin vào ký ức","Thiếu lịch sự","Không có vấn đề"],1,"Nên hỏi mở: “Anh/chị hãy kể lại những gì đã thấy”."]],
+quiz:[["Loftus và Palmer cho thấy",["Cách đặt câu hỏi ảnh hưởng ký ức","Trí nhớ luôn chính xác","Tốc độ không thể ước lượng","Phim không gây nhớ"],0,"Từ ngữ làm thay đổi ước lượng."],["“Tập trung vào vũ khí” khiến nhân chứng",["Nhớ mặt rõ hơn","Ít chú ý khuôn mặt","Quên hoàn toàn vũ khí","Nói dối"],1,"Chú ý bị hút vào vật đe dọa."],["Sự tự tin của nhân chứng tại tòa",["Bảo đảm đúng","Có thể bị thổi phồng bởi phản hồi sau đó","Không bao giờ thay đổi","Thay được vật chứng"],1,"Nên ghi nhận mức tự tin ngay lần nhận dạng đầu."]]},
+
+{lv:1,t:"Thẩm vấn và lời khai sai",s:"Ba loại thú tội sai, mô hình PEACE",
+body:`<h3>Ba loại lời thú tội sai (theo Kassin và Wrightsman)</h3><ul><li><b>Tự nguyện</b>: tự nhận không do ép buộc.</li><li><b>Tuân thủ</b>: biết mình vô tội nhưng nhận để thoát áp lực hoặc đổi lợi ích.</li><li><b>Nội tâm hóa</b>: bị làm cho tin rằng mình đã làm.</li></ul>
+<h3>Nhóm dễ tổn thương</h3><p>Trẻ vị thành niên, người khuyết tật trí tuệ, người đang thiếu ngủ, lo âu cao hoặc dễ bị ám thị.</p>
+<h3>Mô hình PEACE</h3><p>Chuẩn bị và lập kế hoạch; Tiếp cận và giải thích; Lấy tường trình; Kết thúc; Đánh giá. Mục tiêu là thu thập thông tin, không phải ép nhận tội.</p>
+<h3>Phát hiện nói dối</h3><p>Không có dấu hiệu cơ thể nào đáng tin cậy tuyệt đối. Tránh ánh mắt không chứng minh được nói dối.</p>`,
+ex:["Sau nhiều giờ bị hỏi liên tục, một người vô tội ký nhận vì được hứa “nhận rồi thì về ngủ”.",["Đây là loại thú tội sai nào?",["Tự nguyện","Tuân thủ","Nội tâm hóa","Không phải thú tội sai"],1,"Người đó không tin mình có tội, chỉ muốn chấm dứt áp lực."]],
+quiz:[["Mục tiêu chính của PEACE là",["Thu thập thông tin chính xác","Buộc nhận tội","Gây sợ hãi","Rút ngắn hồ sơ"],0,"Phương pháp phi cưỡng ép."],["Loại nào người khai thật sự tin mình có lỗi?",["Tự nguyện","Tuân thủ","Nội tâm hóa","Chiến thuật"],2,"Ký ức và niềm tin bị biến đổi."],["Tránh nhìn vào mắt là",["Bằng chứng nói dối","Dấu hiệu không đáng tin để kết luận","Lời thú tội","Chẩn đoán ASPD"],1,"Lo lắng hay văn hóa cũng gây ra hành vi này."]]},
+
+{lv:1,t:"Phác họa chân dung tội phạm",s:"Phương pháp, phân tích địa lý, giới hạn",
+body:`<h3>Phác họa là gì?</h3><p>Suy đoán đặc điểm của người chưa rõ danh tính dựa trên hành vi và hiện trường, nhằm <b>thu hẹp hướng điều tra</b>, không phải để buộc tội.</p>
+<h3>Các hướng tiếp cận</h3><ul><li><b>Phân loại của FBI</b>: hiện trường “có tổ chức” và “vô tổ chức”. Bị phê bình vì nhiều vụ pha trộn và cơ sở dữ liệu ban đầu hẹp.</li><li><b>Tâm lý học điều tra</b> (Canter): dựa trên thống kê mô hình hành vi.</li><li><b>Phác họa địa lý</b> (Rossmo): dùng vị trí các vụ việc để ước lượng vùng cư trú hoặc hoạt động.</li></ul>
+<h3>Cạm bẫy nhận thức</h3><p>Thiên kiến xác nhận và hiệu ứng Barnum (mô tả chung chung mà ai cũng thấy khớp).</p>`,
+ex:["Nhóm điều tra tin vào bản phác họa “nam, sống một mình” nên bỏ qua một đầu mối rõ về người đã có gia đình.",["Sai lầm chính là gì?",["Thiên kiến xác nhận, coi phác họa như sự thật","Dùng quá nhiều vật chứng","Phỏng vấn nhận thức","Phòng ngừa tình huống"],0,"Phác họa chỉ là giả thuyết, phải nhường chỗ cho chứng cứ."]],
+quiz:[["Vai trò đúng của phác họa là",["Thay chứng cứ","Gợi ý ưu tiên điều tra","Tuyên án","Chẩn đoán bệnh"],1,"Nó mang tính xác suất."],["Phác họa địa lý gắn với",["Rossmo","Bandura","Hirschi","Kassin"],0,"Kim Rossmo phát triển phương pháp này."],["Mô tả “đôi khi anh ta thấy cô đơn” dễ gây",["Hiệu ứng Barnum","Tập trung vũ khí","Dán nhãn","Cửa sổ vỡ"],0,"Câu đúng với hầu hết mọi người."]]},
+
+{lv:1,t:"Đánh giá nguy cơ và phục hồi",s:"RNR, công cụ đánh giá, can thiệp dựa trên bằng chứng",
+body:`<h3>Ba cách đánh giá</h3><ul><li><b>Phán đoán lâm sàng tự do</b>: dễ thiên kiến.</li><li><b>Thống kê (actuarial)</b>: ví dụ Static-99R cho tái phạm tội tình dục.</li><li><b>Phán đoán chuyên môn có cấu trúc</b>: ví dụ HCR-20 cho nguy cơ bạo lực.</li></ul>
+<h3>Mô hình RNR (Andrews và Bonta)</h3><ul><li><b>Risk</b>: cường độ can thiệp tương xứng mức nguy cơ.</li><li><b>Need</b>: nhắm vào nhu cầu liên quan đến phạm tội.</li><li><b>Responsivity</b>: phù hợp cách học và đặc điểm từng người.</li></ul>
+<h3>Cái gì hiệu quả?</h3><p>Trị liệu nhận thức hành vi và giáo dục, nghề nghiệp có bằng chứng tích cực. Ngược lại, chương trình “Scared Straight” (dọa thiếu niên bằng chuyến thăm trại giam) bị các tổng quan cho thấy có thể <b>làm tăng</b> vi phạm.</p>
+<h3>Góc nhìn nạn nhân</h3><p>Cần tránh <b>tổn thương thứ cấp</b>: đổ lỗi, bắt kể lại nhiều lần, thiếu tôn trọng.</p>`,
+ex:["Một người nguy cơ thấp bị xếp chung chương trình cường độ cao với nhóm nguy cơ cao.",["Điều này vi phạm nguyên tắc nào và có thể dẫn đến gì?",["Nguyên tắc Risk; có thể làm người đó xấu đi","Không vi phạm gì","Nguyên tắc Barnum; không ảnh hưởng","Luật MAOA; giảm trí nhớ"],0,"Họ có thể mất các liên kết tích cực và học theo nhóm nguy cơ cao."]],
+quiz:[["Chữ N trong RNR chỉ",["Nhu cầu liên quan đến phạm tội","Tên nghi phạm","Số năm tù","Hệ thần kinh"],0,"Ví dụ: lạm dụng chất, bạn bè chống đối."],["HCR-20 thuộc cách đánh giá",["Phán đoán chuyên môn có cấu trúc","Linh cảm","Phác họa địa lý","Phỏng vấn nhận thức"],0,"Kết hợp danh mục yếu tố và chuyên môn."],["Chương trình Scared Straight",["Hiệu quả nhất","Có thể làm tăng vi phạm","Là một dạng CBT","Dành cho nạn nhân"],1,"Dọa nạt không thay đổi kỹ năng hay môi trường."]]}
+];
+
+L.push(
+{lv:1,t:"Phương pháp nghiên cứu",s:"Thiết kế nghiên cứu, số liệu, đạo đức",
+body:`<h3>Nguồn dữ liệu</h3><ul><li><b>Thống kê chính thức</b>: bỏ sót tội phạm ẩn (không được trình báo).</li><li><b>Khảo sát nạn nhân</b> và <b>tự báo cáo</b>: bổ sung phần ẩn nhưng phụ thuộc trí nhớ và sự trung thực.</li></ul><h3>Thiết kế nghiên cứu</h3><div class="tw"><table><tr><th>Thiết kế</th><th>Đặc điểm</th></tr><tr><td>Nghiên cứu trường hợp</td><td>Sâu nhưng khó khái quát.</td></tr><tr><td>Tương quan</td><td>Cho biết hai biến đi cùng nhau, không chứng minh nhân quả.</td></tr><tr><td>Theo dõi dọc</td><td>Theo cùng một nhóm qua nhiều năm.</td></tr><tr><td>Thực nghiệm ngẫu nhiên</td><td>Mạnh nhất để suy ra nhân quả.</td></tr></table></div><h3>Đạo đức</h3><p>Đồng thuận tự nguyện, bảo mật, không gây hại, đặc biệt thận trọng với người đang bị giam giữ.</p>`,
+ex:["Số liệu cho thấy tháng bán nhiều kem cũng là tháng nhiều vụ ẩu đả.",["Kết luận nào hợp lý?",["Kem gây ẩu đả","Có thể có biến thứ ba như thời tiết nóng","Ẩu đả làm tăng bán kem","Số liệu chắc chắn sai"],1,"Tương quan không đồng nghĩa nhân quả."]],
+quiz:[["Tội phạm ẩn là",["Tội không được ghi nhận chính thức","Tội do người đeo mặt nạ","Tội đã xét xử","Tội trên mạng"],0,"Nhiều vụ không được trình báo."],["Thiết kế mạnh nhất để suy ra nhân quả",["Trường hợp đơn lẻ","Tương quan","Thực nghiệm ngẫu nhiên","Ý kiến chuyên gia"],2,"Phân nhóm ngẫu nhiên kiểm soát biến gây nhiễu."],["Theo dõi dọc là",["Hỏi một lần","Theo cùng một nhóm qua thời gian","Chỉ đọc báo","Đo chiều cao"],1,"Giúp thấy quỹ đạo phát triển."]]},
+{lv:1,t:"Nạn nhân học",s:"Tác động tâm lý và hỗ trợ",
+body:`<h3>Đối tượng</h3><p>Nghiên cứu nạn nhân, tác động của tội phạm lên họ và cách hệ thống tư pháp đối xử với họ.</p><h3>Phản ứng thường gặp</h3><p>Sốc, sợ hãi, mất ngủ, tự trách. Một số người phát triển rối loạn căng thẳng sau sang chấn (PTSD), cần chuyên gia đánh giá.</p><h3>Ngộ nhận cần tránh</h3><p><b>Niềm tin vào thế giới công bằng</b> (Lerner) khiến người ngoài dễ cho rằng nạn nhân “đáng bị như vậy”. Không có một cách phản ứng “đúng”: bình tĩnh không có nghĩa là bịa đặt.</p><h3>Hỗ trợ ban đầu</h3><p>Bảo đảm an toàn, lắng nghe, tôn trọng, không ép kể, kết nối dịch vụ chuyên môn.</p>`,
+ex:["Nghe tin bạn bị lừa mất tiền, một người nói: “Tại mày nhẹ dạ”.",["Phản hồi này dễ gây ra điều gì?",["Tổn thương thứ cấp","Phục hồi nhanh","Phỏng vấn nhận thức","Không ảnh hưởng"],0,"Đổ lỗi làm nạn nhân ngại tìm giúp đỡ."]],
+quiz:[["Niềm tin vào thế giới công bằng có thể dẫn đến",["Đổ lỗi cho nạn nhân","Tăng đồng cảm luôn luôn","Giảm tội phạm","Trí nhớ tốt hơn"],0,"Người ta muốn tin chuyện xấu không xảy ra vô cớ."],["Nạn nhân kể chuyện rất bình tĩnh thì",["Chắc chắn nói dối","Không thể suy ra điều đó","Không bị ảnh hưởng","Không cần hỗ trợ"],1,"Phản ứng sang chấn rất đa dạng."],["Hỗ trợ ban đầu nên",["Ép kể chi tiết","Bảo đảm an toàn và lắng nghe","Phán xét","Công khai câu chuyện"],1,"Tôn trọng quyền kiểm soát của nạn nhân."]]},
+{lv:1,t:"Tội phạm bạo lực và hàng loạt",s:"Phân loại, động cơ, ngộ nhận",
+body:`<h3>Bạo lực</h3><p>Thường là kết quả của nhiều yếu tố: tiền sử bạo lực, chất kích thích, xung đột, khả năng tiếp cận phương tiện gây hại. Nhiều vụ xảy ra giữa những người quen biết.</p><h3>Giết người hàng loạt và giết nhiều người</h3><ul><li><b>Hàng loạt</b>: FBI (hội nghị 2005) mô tả là giết từ hai nạn nhân trở lên trong các sự việc tách biệt.</li><li><b>Giết nhiều người trong một sự việc</b>: thường tính từ bốn nạn nhân trở lên, định nghĩa khác nhau giữa các nguồn.</li></ul><h3>Ngộ nhận</h3><p>Phim ảnh hay mô tả thủ phạm là thiên tài cô độc. Thực tế đa dạng và phần lớn không như vậy.</p>`,
+ex:["Một bộ phim cho rằng mọi kẻ giết người hàng loạt đều có trí tuệ xuất chúng.",["Đánh giá nào đúng?",["Đúng hoàn toàn","Khái quát hóa sai, đặc điểm rất đa dạng","Đúng theo DSM-5","Không thể nghiên cứu"],1,"Hình mẫu điện ảnh không đại diện."]],
+quiz:[["Yếu tố dự báo bạo lực đáng chú ý",["Tiền sử bạo lực","Màu tóc","Cung hoàng đạo","Chữ viết đẹp"],0,"Hành vi trước đây là chỉ báo quan trọng."],["Điểm phân biệt giết người hàng loạt",["Nhiều sự việc tách biệt","Luôn dùng súng","Chỉ ở thành phố","Một sự việc duy nhất"],0,"Có khoảng tách giữa các sự việc."],["Bạo lực thường do",["Một nguyên nhân duy nhất","Nhiều yếu tố tương tác","Chỉ do gen","Chỉ do phim"],1,"Cần đánh giá tổng thể."]]},
+{lv:1,t:"Tội phạm mạng và lừa đảo",s:"Thao túng tâm lý và cách phòng tránh",
+body:`<h3>Vì sao môi trường mạng khác?</h3><p>Suler (2004) gọi là <b>hiệu ứng giải ức chế trực tuyến</b>: ẩn danh và không thấy mặt nhau khiến người ta nói, làm điều ngoài đời họ ngại.</p><h3>Đòn tâm lý thường gặp</h3><ul><li>Giả làm cơ quan có thẩm quyền</li><li>Tạo gấp gáp, đe dọa</li><li>Hứa lợi nhuận cao</li><li>Xây dựng tình cảm trước khi vay tiền</li></ul><h3>Phòng tránh</h3><p>Dừng lại, xác minh qua kênh chính thức tự tìm, không đưa mã OTP, hỏi người tin cậy.</p>`,
+ex:["Có cuộc gọi tự xưng công an, yêu cầu chuyển tiền trong 30 phút để “chứng minh trong sạch”.",["Việc nên làm trước tiên là",["Chuyển ngay","Cúp máy và xác minh qua kênh chính thức","Gửi mã OTP","Giữ bí mật với gia đình"],1,"Gấp gáp và yêu cầu chuyển tiền là dấu hiệu lừa đảo."]],
+quiz:[["Giải ức chế trực tuyến do Suler mô tả liên quan đến",["Ẩn danh, không đối mặt","Tốc độ mạng","Màu màn hình","Gen"],0,"Khoảng cách làm giảm kiềm chế."],["Kẻ lừa đảo tạo gấp gáp để",["Giảm thời gian suy xét","Giúp nạn nhân","Tuân thủ luật","Tăng trí nhớ"],0,"Áp lực làm người ta bỏ qua kiểm chứng."],["Mã OTP nên",["Đọc cho người gọi","Không chia sẻ","Đăng lên mạng","Gửi bạn mới quen"],1,"OTP là chìa khóa giao dịch."]]}
+);
+const PLAN=[["Tuần 1","Nhập môn: khái niệm, lịch sử","Phân biệt được các ngành gần nhau",[0]],["Tuần 2","Sinh học và tâm lý cá nhân","Giải thích được vì sao không có “gen tội phạm”",[1,2]],["Tuần 3","Góc nhìn xã hội và động cơ","Áp dụng lý thuyết vào tình huống",[3,4]],["Tuần 4","Phương pháp nghiên cứu","Đọc số liệu, tách tương quan với nhân quả",[11]],["Tuần 5","Nhân cách và phát triển","Tránh gắn nhãn chẩn đoán tùy tiện",[5,6]],["Tuần 6","Điều tra: nhân chứng, thẩm vấn, phác họa","Nhận ra câu hỏi dẫn dắt và lời khai sai",[7,8,9]],["Tuần 7","Bạo lực, tội phạm mạng, nạn nhân","Hiểu thủ đoạn thao túng và cách hỗ trợ",[13,14,12]],["Tuần 8","Đánh giá nguy cơ, phục hồi và ôn tập","Trình bày được mô hình RNR",[10]]];
+const TERMS=[["Actus reus","Hành vi khách quan của tội phạm."],["Mens rea","Trạng thái tinh thần có lỗi."],["ASPD","Rối loạn nhân cách chống đối xã hội."],["Thái nhân cách","Cụm đặc điểm thiếu đồng cảm, thao túng, bốc đồng; thường đo bằng PCL-R."],["Trung hòa hóa","Cách tự biện minh để giảm cảm giác tội lỗi."],["Dán nhãn","Nhãn xã hội định hình tự nhận thức và hành vi."],["Phòng ngừa tình huống","Giảm cơ hội, tăng rủi ro và công sức khi phạm tội."],["Phỏng vấn nhận thức","Kỹ thuật giúp nhân chứng nhớ lại mà ít bị dẫn dắt."],["PEACE","Mô hình phỏng vấn điều tra phi cưỡng ép."],["RNR","Nguy cơ, nhu cầu, khả năng đáp ứng."],["Yếu tố bảo vệ","Điều làm giảm nguy cơ phạm tội."],["Tổn thương thứ cấp","Nạn nhân bị tổn thương thêm do cách người khác đối xử."],["Thiên kiến xác nhận","Chỉ chú ý thông tin ủng hộ điều mình đã tin."]];
+const KEYS=[
+["Ngành tập trung vào con người: động cơ, nhận thức, cảm xúc.","Lombroso đã bị bác bỏ.","Phân biệt hành vi khách quan và lỗi."],
+["Sinh học ảnh hưởng nguy cơ, không định đoạt.","Gen và môi trường tương tác.","Không có “gen tội phạm”."],
+["Hành vi có thể học qua quan sát.","Đạo đức phát triển theo các mức.","Lý thuyết khó kiểm chứng cần dùng thận trọng."],
+["Bối cảnh xã hội tạo áp lực và cơ hội.","Ràng buộc xã hội giúp kiềm chế.","Nhãn dán có thể tự ứng nghiệm."],
+["Phần lớn lựa chọn có cân nhắc nhưng bị giới hạn.","Gây hấn công cụ khác phản ứng.","Tự biện minh làm giảm cảm giác tội lỗi."],
+["ASPD cần đủ 18 tuổi.","Thái nhân cách không đồng nghĩa bệnh tâm thần.","Đa số người bệnh tâm thần không bạo lực."],
+["Nhiều người chỉ vi phạm ở tuổi vị thành niên.","Nguy cơ không phải định mệnh.","Can thiệp sớm có ý nghĩa."],
+["Trí nhớ được tái dựng.","Hỏi mở, tránh dẫn dắt.","Tự tin không đồng nghĩa chính xác."],
+["Người vô tội vẫn có thể nhận tội.","PEACE nhằm lấy thông tin.","Không có dấu hiệu nói dối chắc chắn."],
+["Phác họa là giả thuyết.","Không thay chứng cứ.","Cảnh giác thiên kiến xác nhận."],
+["Cường độ can thiệp theo nguy cơ.","Dọa nạt không hiệu quả.","Tránh tổn thương nạn nhân lần nữa."],
+["Tương quan không phải nhân quả.","Thống kê chính thức bỏ sót tội ẩn.","Nghiên cứu phải bảo vệ người tham gia."],
+["Phản ứng sang chấn đa dạng.","Không đổ lỗi.","An toàn là ưu tiên đầu."],
+["Bạo lực đa nguyên nhân.","Định nghĩa khác nhau giữa các nguồn.","Đừng tin hình mẫu phim ảnh."],
+["Ẩn danh làm giảm kiềm chế.","Gấp gáp là dấu hiệu cảnh báo.","Xác minh qua kênh tự tìm."]];
+// [tên, bối cảnh, câu hỏi, gợi ý, bài]
+const CASES=[
+["Chiếc ví ở quán cà phê","Nam, 19 tuổi, lấy ví khách để quên. Em nói: “Ai bảo họ bất cẩn, mình không lấy thì người khác cũng lấy”.",["Kỹ thuật trung hòa nào xuất hiện?","Phòng ngừa tình huống có thể làm gì?"],"Phủ nhận nạn nhân và phủ nhận trách nhiệm. Quán có thể tăng giám sát, có quy trình giữ đồ thất lạc.",4],
+["Cậu bé hay gây gổ","Bé 9 tuổi thường đánh bạn. Ở nhà bé chứng kiến bố mẹ giải quyết mâu thuẫn bằng bạo lực.",["Lý thuyết nào giải thích được?","Nêu hai yếu tố bảo vệ có thể xây dựng."],"Học tập xã hội. Gắn bó với một người lớn đáng tin, dạy điều tiết cảm xúc, gắn kết trường học. Không gắn nhãn “tội phạm tương lai”.",2],
+["Nhận dạng trong đêm","Nhân chứng thấy kẻ cướp cầm dao trong vài giây dưới đèn yếu. Một tuần sau, điều tra viên chỉ đưa ra một ảnh và hỏi: “Đúng hắn chứ?”",["Những yếu tố nào làm giảm độ chính xác?","Nên nhận dạng thế nào?"],"Quan sát ngắn, ánh sáng kém, tập trung vào vũ khí, gợi ý bằng một ảnh duy nhất. Nên dùng hàng nhận dạng nhiều người, người tổ chức không biết nghi phạm.",7],
+["Lời nhận tội lúc 3 giờ sáng","Một thanh niên chậm phát triển trí tuệ nhận tội sau cả đêm bị hỏi, lời khai có chi tiết trùng với câu hỏi của người hỏi.",["Dấu hiệu rủi ro là gì?","Cần kiểm tra điều gì?"],"Người dễ tổn thương, thiếu ngủ, chi tiết bị cài vào. Đối chiếu ghi âm ghi hình, chứng cứ độc lập, có người hỗ trợ và luật sư.",8],
+["Người tình trên mạng","Sau hai tháng trò chuyện, “bạn trai” ở nước ngoài nhờ chuyển tiền gấp để nhận quà bị giữ ở hải quan.",["Thủ đoạn tâm lý nào được dùng?","Hỗ trợ nạn nhân ra sao?"],"Xây dựng tình cảm rồi tạo gấp gáp. Dừng chuyển tiền, lưu chứng cứ, báo ngân hàng và công an, không chê trách.",14],
+["Chương trình cho người mới vi phạm","Một địa phương muốn đưa thiếu niên đi tham quan trại giam để “sợ mà chừa”.",["Bạn khuyên gì?","Phương án thay thế?"],"Tổng quan nghiên cứu cho thấy có thể phản tác dụng. Thay bằng can thiệp nhận thức hành vi, hướng nghiệp, hỗ trợ gia đình.",10]];
+// [nghiên cứu, năm, làm gì, rút ra, lưu ý]
+const STUDIES=[
+["Búp bê Bobo (Bandura)","1961","Trẻ xem người lớn đánh búp bê rồi được chơi.","Trẻ bắt chước hành vi gây hấn.","Đánh búp bê không giống bạo lực với người."],
+["Vâng lời (Milgram)","1963","Người tham gia được yêu cầu “giật điện” người học (giả).","Khoảng 65% đi tới mức cao nhất ở thí nghiệm nền.","Gây tranh luận lớn về đạo đức."],
+["Nhà tù Stanford (Zimbardo)","1971","Sinh viên đóng vai lính canh và tù nhân.","Thường được dẫn để nói về sức mạnh tình huống.","Bị phê bình nặng về phương pháp, không nên coi là bằng chứng chắc chắn."],
+["Va chạm xe (Loftus, Palmer)","1974","Đổi động từ trong câu hỏi.","Từ ngữ làm đổi ước lượng tốc độ.","Thực hiện trong phòng thí nghiệm."],
+["Cambridge Study","từ 1961","Theo dõi 411 bé trai ở Nam London.","Một nhóm nhỏ gây ra phần lớn các vụ vi phạm.","Chỉ gồm nam giới."],
+["Nghiên cứu Dunedin","từ 1972","Theo dõi khoảng 1.000 người sinh tại Dunedin, New Zealand.","Nền tảng cho phân loại của Moffitt.","Một thành phố, một thế hệ."]];
+const PEOPLE=[["Cesare Beccaria","Trường phái cổ điển","Hình phạt tương xứng, chắc chắn."],["Cesare Lombroso","Trường phái thực chứng","Đề xuất tội phạm bẩm sinh, nay đã bác bỏ."],["Hugo Münsterberg","Tâm lý học pháp lý","Đưa tâm lý học vào phòng xử án."],["Edwin Sutherland","Xã hội học","Liên kết khác biệt, tội phạm cổ cồn trắng."],["Albert Bandura","Tâm lý học","Học tập xã hội."],["Robert Hare","Tâm lý học","Thang PCL-R."],["Terrie Moffitt","Tâm lý học phát triển","Hai quỹ đạo chống đối xã hội."],["Elizabeth Loftus","Tâm lý học nhận thức","Sai lệch ký ức nhân chứng."],["Saul Kassin","Tâm lý học pháp lý","Lời thú tội sai."],["David Canter","Tâm lý học điều tra","Phân tích hành vi trong điều tra."]];
+const TIME=[["1764","Beccaria xuất bản Về tội phạm và hình phạt."],["1876","Lombroso công bố L’uomo delinquente."],["1908","Münsterberg xuất bản On the Witness Stand."],["1938","Merton trình bày thuyết căng thẳng."],["1961","Thí nghiệm búp bê Bobo."],["1969","Hirschi công bố thuyết kiểm soát xã hội."],["1974","Loftus và Palmer nghiên cứu ký ức va chạm xe."],["1979","Cohen và Felson đề xuất hoạt động thường nhật."],["1993","Moffitt công bố phân loại hai quỹ đạo."],["2002","Caspi và cộng sự công bố nghiên cứu MAOA."]];
+// [nhóm, tên, mô tả, url, ngôn ngữ, bài]
+const LIB=[
+["Sách mở","Forensic Psychology (Crowder, Bearman)","Giáo trình mở miễn phí, giấy phép CC BY 4.0: nguồn gốc hành vi, chẩn đoán, điều tra, phục hồi.","https://pressbooks.palni.org/forensicpsychology","Tiếng Anh","1–3, 6, 11"],
+["Sách mở","Introduction to Criminology: An Equity Lens","Giáo trình tội phạm học trong Open Textbook Library.","https://open.umn.edu/opentextbooks/textbooks/1861","Tiếng Anh","4, 12"],
+["Báo cáo","Serial Murder (FBI, 2005)","Chuyên khảo về giết người hàng loạt, gồm định nghĩa và các ngộ nhận.","https://www.fbi.gov/stats-services/publications/serial-murder","Tiếng Anh","14"],
+["Hướng dẫn nghề","Resolution on Interrogations (APA, 2022)","Nghị quyết của Hội Tâm lý học Hoa Kỳ về thẩm vấn nghi phạm.","https://www.apa.org/about/policy/interrogations","Tiếng Anh","9"],
+["Hướng dẫn nghề","Investigative interviewing (College of Policing)","Hướng dẫn phỏng vấn điều tra của Anh.","https://www.app.college.police.uk/app-content/investigations/investigative-interviewing","Tiếng Anh","8, 9"],
+["Báo cáo","A Call to Action (Innocence Project)","Tài liệu về phòng ngừa kết án oan.","https://innocenceproject.org/wp-content/uploads/2023/06/A-Call-to-Action.pdf","Tiếng Anh","8, 9"],
+["Văn bản luật","Bộ luật Hình sự 2015","Đọc cùng Luật sửa đổi 2017 và 2025.","https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Bo-luat-hinh-su-2015-296661.aspx","Tiếng Việt","1, 6"],
+["Văn bản luật","Luật số 86/2025/QH15","Sửa đổi một số điều của Bộ luật Hình sự (trang bản tiếng Anh).","https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Law-86-2025-QH15-amendments-to-some-articles-of-The-criminal-code-666551.aspx?tab=1","Tiếng Anh","1, 6"]];
+const OFFLINE=["Giáo trình Tội phạm học, Trường Đại học Luật Hà Nội","Giáo trình Tâm lý học tư pháp, Trường Đại học Luật Hà Nội","Bartol & Bartol, Criminal Behavior: A Psychological Approach","Howitt, Introduction to Forensic and Criminal Psychology","Andrews & Bonta, The Psychology of Criminal Conduct","Kapardis, Psychology and Law"];
+const $=s=>document.querySelector(s);
+const KEY='tlhtp-v1';
+let S={hl:{},note:{},ans:{},essay:{},cur:0,fs:16,notes:true,page:'home',task:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!L[S.cur])S.cur=0;
+let ntab='lesson',sub=0,lib='doc';
+const strip=h=>h.replace(/<[^>]+>/g,' '),query=()=>$('#find').value.trim().toLowerCase();
+const done=i=>[...Array(L[i].quiz.length+1).keys()].every(k=>S.ans[i+'-'+k]!==undefined);
+function progress(){let ok=0,all=0;L.forEach((l,i)=>[l.ex[1],...l.quiz].forEach((q,k)=>{all++;if(S.ans[i+'-'+k]===q[2])ok++}));const n=L.filter((_,i)=>done(i)).length;if($('#prog')){$('#prog').textContent=`Hoàn thành ${n}/${L.length} bài · Trả lời đúng ${ok}/${all} câu`}}
+const open_=p=>{S.page=p;render();scrollTo(0,0)};
+const go=i=>{S.cur=i;sub=0;open_('learn')};
+function nav(){const q=query(),n=$('#nav');n.innerHTML='';
+['Phần 1. Kiến thức cơ bản','Phần 2. Chuyên sâu'].forEach((g,lv)=>{const list=L.map((l,i)=>[l,i]).filter(([l])=>l.lv===lv&&(!q||strip(l.t+' '+l.s+' '+l.body+' '+l.ex[0]).toLowerCase().includes(q)));if(!list.length)return;
+n.insertAdjacentHTML('beforeend',`<div class="grp g${lv}">${g}</div>`);list.forEach(([l,i])=>{const b=document.createElement('button');b.className='nav';b.innerHTML=`<span class="num">${done(i)?'✓':i+1}</span><span>${l.t}</span>`;b.setAttribute('aria-current',i===S.cur);b.onclick=()=>go(i);n.append(b)})});
+if(!n.children.length)n.innerHTML='<p class="sub">Không thấy bài phù hợp. Thử từ khóa ngắn hơn.</p>'}
+function quizEl(q,id){const d=document.createElement('div');d.className='q';const draw=()=>{const a=S.ans[id];d.innerHTML='';const p=document.createElement('p');p.textContent=q[0];d.append(p);
+q[1].forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[j]+'. '+o;if(a!==undefined){b.disabled=true;if(j===q[2]){b.classList.add('ok');b.textContent+='  ✓'}else if(j===a){b.classList.add('no');b.textContent+='  ✗'}}b.onclick=()=>{S.ans[id]=j;save();draw();progress();nav()};d.append(b)});
+if(a!==undefined)d.insertAdjacentHTML('beforeend',`<div class="why"><b>${a===q[2]?'Chính xác.':'Chưa đúng.'}</b> ${q[3]}</div>`)};draw();return d}
+
+
+const STAGES=[["Nền tảng","2–3 tuần","Hiểu tâm lý học phát triển, nhân cách và các lý thuyết tội phạm chính.",[["Đọc chương mở đầu về tâm lý pháp lý",0],["Học lý thuyết học tập xã hội của Bandura",2],["Tìm hiểu lý thuyết lựa chọn hợp lý",4],["Ghi lại các yếu tố nguy cơ thời thơ ấu",6]]],
+["Chủ đề","3–4 tuần","Đi sâu vào nhân cách, trí nhớ, lời khai và tái phạm.",[["Phân biệt ASPD và thái nhân cách",5],["Tìm hiểu sai lệch ký ức nhân chứng",7],["Học mô hình phỏng vấn PEACE",8],["Tìm hiểu nguyên tắc RNR",10]]],
+["Thực hành","4 tuần","Luyện phân tích tình huống và đặt câu hỏi không dẫn dắt.",[["Giải 6 hồ sơ tình huống","case"],["Viết 5 câu hỏi mở cho một nhân chứng giả định",7],["Tìm thiên kiến trong một bản phác họa",9],["Ôn thuật ngữ bằng thẻ ghi nhớ","card"]]],
+["Chuyên sâu","Liên tục","Đọc nghiên cứu gốc và theo đuổi mảng bạn quan tâm.",[["Đọc phương pháp nghiên cứu",11],["Tìm hiểu nạn nhân học",12],["Tìm hiểu tội phạm mạng",14],["Đọc một tài liệu trong thư viện","doc"]]]];
+const TOPICS=[["Nhân cách","Nhân cách chống đối xã hội","Người thiếu đồng cảm, hay coi thường luật lệ và người khác, và điều đó lặp lại theo thời gian.",5],["Trí nhớ","Ký ức nhân chứng","Ký ức có thể lệch đi vì một câu hỏi dẫn dắt, vì thời gian trôi qua hoặc vì điều ta mong đợi.",7],["Học tập","Học hỏi người khác","Ta học hành vi bằng cách quan sát và bắt chước, không chỉ qua phần thưởng hay hình phạt.",2],["Phỏng vấn","Hỏi đúng trọng tâm","Cách hỏi quyết định lời khai đầy đủ hay ngắn cụt, và đôi khi quyết định cả việc lời khai có đáng tin không.",8],["Phòng ngừa","Tái phạm","Các công cụ đánh giá nguy cơ đã được kiểm chứng giúp xếp người vào nhóm rủi ro. Chương trình hiệu quả nhắm vào đúng nguyên nhân của từng người.",10],["Đạo đức","Ranh giới đạo đức","Một hồ sơ tâm lý có thể ảnh hưởng đến quyền tự do của người khác. Chuyên gia cần nói rõ điều họ biết và điều họ chưa biết.",9]];
+const BOOKS=[[0,"Forensic Psychology","Dennis Howitt","Sách tổng quan về tâm lý pháp lý, từ đánh giá đến điều trị."],[0,"Without Conscience","Robert D. Hare","Hare viết về những người thiếu lương tâm. Sách không dày và dễ đọc."],[0,"Eyewitness Testimony","Elizabeth Loftus","Nền tảng cho nghiên cứu về ký ức nhân chứng và cách nó bị méo đi."],[1,"Mindhunter","John Douglas, Mark Olshaker","Hồi ký của cựu đặc vụ FBI. Đọc kèm góc nhìn phê phán, vì phần phân tích hồ sơ còn nhiều hạn chế khoa học."],[1,"Thinking, Fast and Slow","Daniel Kahneman","Giải thích các lối tắt trong tư duy, thứ dễ làm sai lệch cả điều tra lẫn phán đoán."],[1,"The Psychopath Test","Jon Ronson","Nhà báo Jon Ronson đi tìm hiểu thang đo psychopathy và những tranh cãi quanh nó."],[2,"Investigative Interviewing","Becky Milne, Ray Bull","Từ lý thuyết đến cách làm trong phỏng vấn điều tra."],[2,"The PCL-R Manual","Robert D. Hare","Sách hướng dẫn chính thức về cách phỏng vấn và chấm điểm thang PCL-R."]];
+const JOBS=[["Trại giam","Đánh giá nhân cách, nguy cơ và xây kế hoạch cải tạo cho phạm nhân."],["Tòa án","Cung cấp đánh giá chuyên môn để hỗ trợ thẩm phán."],["Điều tra","Hỗ trợ phỏng vấn, lập hồ sơ và hiểu động cơ của đối tượng."],["Nghiên cứu","Làm ở trường đại học và viện nghiên cứu về tội phạm và phòng ngừa."]];
+let stage=0,kind=-1;
+const head=(n,a,b,c,p)=>`<span class="tag">${n}</span><h2>${a} <span class="hl ${c}">${b}</span></h2><p class="lead">${p}</p>`;
+function home(){const m=$('#main'),words=['Động cơ','Ký ức','Lời khai','Nhân cách','Phòng ngừa','Đạo đức'].map(w=>w+'<i>✱</i>').join('');
+m.innerHTML=`<section class="hero"><div><span class="tag">Tự học, tự nghiên cứu</span><h1>Vì sao<br>con người<br><span class="hl">phạm tội?</span></h1><p class="lead">Tâm lý học tội phạm trả lời câu hỏi này bằng nghiên cứu, không bằng đoán mò. Trang này gom mọi thứ để bạn bắt đầu: lộ trình theo chặng, ${L.length} bài học và danh sách sách.</p><div class="row"><button class="cta" data-s="lotrinh">Bắt đầu lộ trình →</button><button class="cta big" style="background:var(--card)!important" data-s="sach">Xem danh sách sách</button></div><p class="prog" id="prog"></p></div>
+<div class="poster"><h2>Hành vi<br>luôn có lý do</h2><p>Ký ức cũng vậy. <span>Hỏi sai một câu là lệch cả câu chuyện.</span></p><div class="stats"><div><b>4</b>chặng học</div><div><b>${L.length}</b>bài học</div><div><b>${BOOKS.length}</b>cuốn sách</div></div></div></section>
+<div class="marquee" aria-hidden="true"><div>${words+words+words+words}</div></div>
+<section class="sec" id="lotrinh">${head('01 · Lộ trình','Bốn chặng','theo thứ tự','m','Bấm vào từng chặng để xem mục tiêu và việc cần làm. Đánh dấu việc đã xong, tiến độ được lưu trên máy bạn.')}<div class="four" id="stages"></div><p><b id="total"></b></p></section>
+<section class="sec" id="chude">${head('02 · Chủ đề','6 ý bạn','sẽ gặp mãi','','Mở từng ý để học tiếp. Các chủ đề này vẫn đang được tranh luận, nên đừng tin ngay điều gì chỉ vì nó nghe hay.')}<div class="three">${TOPICS.map((t,i)=>`<article class="box topic"><header class="c${i%3}"><span>${t[0]}</span><span>0${i+1}</span></header><div><h3>${t[1]}</h3><p>${t[2]}</p><button data-go="${t[3]}">Đọc thêm</button></div></article>`).join('')}</div></section>
+<section class="sec" id="sach">${head('03 · Sách','Nên đọc','cuốn nào?','m','Chọn theo mục đích của bạn. Người mới nên bắt đầu từ nhóm Nền tảng.')}<div class="tabs row" id="kinds"></div><div class="three" id="books"></div></section>
+<section class="sec" id="nghe">${head('04 · Nghề nghiệp','Học xong thì','làm ở đâu?','','Phần lớn người trong ngành làm trong hệ thống tư pháp hoặc ở các viện nghiên cứu. Muốn hành nghề cần được đào tạo chính quy.')}<div class="four">${JOBS.map((j,i)=>`<article class="box job c${i}"><b>${'ABCD'[i]}</b><h3>${j[0]}</h3><p>${j[1]}</p></article>`).join('')}</div></section>
+<section class="sec box quote"><span class="tag" style="background:var(--pink);color:var(--fg)">Một câu nên nhớ</span><blockquote>“Khi đã loại bỏ điều không thể, thì điều còn lại, dù khó tin đến đâu, cũng phải là sự thật.”</blockquote><cite>Sherlock Holmes, The Sign of Four (Arthur Conan Doyle, 1890). Bản dịch tự do.</cite><p class="lead" style="margin:16px 0 0">Đây là lời của một nhân vật hư cấu. Khi điều tra thật, người ta còn phải kiểm chứng điều “còn lại” bằng chứng cứ, vì có thể vẫn còn khả năng chưa ai nghĩ tới.</p></section>
+<section class="box end"><h2>Bắt đầu từ chặng đầu tiên</h2><button class="cta" data-s="lotrinh">Mở lộ trình →</button></section>`;
+drawStages();drawBooks();
+m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>$('#'+b.dataset.s).scrollIntoView());
+m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
+function drawStages(){const el=$('#stages');el.innerHTML='';let all=0;STAGES.forEach((s,i)=>{const n=s[3].filter((_,k)=>S.task[i+'-'+k]).length;all+=n;
+const d=document.createElement('div');d.className='box stage c'+i;d.innerHTML=`<button aria-expanded="${stage===i}"><small>Chặng 0${i+1}</small><span class="disp">${s[0]}</span><small>${s[1]}</small></button>`+(stage===i?`<div class="body"><p>${s[2]}</p><b>${n}/4 việc đã xong</b><progress max="4" value="${n}"></progress>${s[3].map((t,k)=>`<div class="task"><input type="checkbox" id="t${i}-${k}" ${S.task[i+'-'+k]?'checked':''}><span><label for="t${i}-${k}">${t[0]}</label><br><button data-o="${t[1]}">Mở ↗</button></span></div>`).join('')}</div>`:'');
+d.querySelector('button').onclick=()=>{stage=stage===i?-1:i;drawStages()};
+d.querySelectorAll('input').forEach(c=>c.onchange=()=>{S.task[c.id.slice(1)]=c.checked;save();drawStages()});
+d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(isNaN(o)){lib=o;open_('lib')}else go(+o)});el.append(d)});
+$('#total').textContent=`Bạn đã làm ${all}/16 việc trong toàn bộ lộ trình.`}
+function drawBooks(){const K=['Nền tảng','Đọc thêm','Thực hành'],t=$('#kinds');t.innerHTML='';['Tất cả',...K].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',kind===i-1);b.onclick=()=>{kind=i-1;drawBooks()};t.append(b)});
+$('#books').innerHTML=BOOKS.filter(b=>kind<0||b[0]===kind).map(b=>`<article class="box book"><span class="lb k${b[0]}">${K[b[0]]}</span><h3>${b[1]}</h3><small>${b[2]}</small><p>${b[3]}</p></article>`).join('')}
+function tabs(){const t=$('#tabs');t.innerHTML='';[['#lotrinh','Lộ trình'],['#chude','Chủ đề'],['#sach','Sách'],['#nghe','Nghề nghiệp'],['learn','Bài học'],['lib','Học liệu'],['plan','Đề cương'],['terms','Thuật ngữ']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',S.page===k);b.onclick=()=>{if(k[0]==='#'){if(S.page!=='home')open_('home');$(k).scrollIntoView()}else{$('#find').value='';open_(k)}};t.append(b)})}
+function lesson(){const i=S.cur,l=L[i],m=$('#main');
+m.innerHTML=`<div class="lhead"><h2>Bài ${i+1}. ${l.t}</h2><p class="sub">${l.s} · Bôi đen chữ để tô đánh dấu</p></div><div class="tabs" id="subtabs"></div>
+<div data-sub="0"><div class="read" data-hl="${i}-a">${l.body}</div><section class="keys"><h3>Điểm cần nhớ</h3><ul>${KEYS[i].map(k=>`<li>${k}</li>`).join('')}</ul></section></div>
+<div data-sub="1"><section class="ex"><h3>Ví dụ tình huống</h3><p data-hl="${i}-b">${l.ex[0]}</p><div id="exq"></div></section><section class="qbox"><h3>Trắc nghiệm cuối bài</h3><div id="qz"></div><div class="row"><button id="redo">Làm lại bài này</button></div></section></div>
+<div data-sub="2"><section class="essay"><h3>Tự luận</h3><p>Giải thích ba điểm sau bằng lời của bạn, mỗi điểm kèm một ví dụ: ${KEYS[i].map(k=>k.replace(/\.$/,'')).join('; ')}.</p><textarea id="essay" aria-label="Bài tự luận"></textarea><p class="sub">Tự lưu trên trình duyệt này. Đối chiếu với tab Bài giảng để tự chấm.</p></section></div>
+<div class="row foot"><button id="prev">← Bài trước</button><button id="next">Bài sau →</button></div>`;
+const show=()=>{m.querySelectorAll('[data-sub]').forEach(d=>d.hidden=+d.dataset.sub!==sub);const t=$('#subtabs');t.innerHTML='';['Bài giảng','Ví dụ & trắc nghiệm','Tự luận'].forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',k===sub);b.onclick=()=>{sub=k;show()};t.append(b)})};show();
+$('#exq').append(quizEl(l.ex[1],i+'-0'));l.quiz.forEach((q,k)=>$('#qz').append(quizEl(q,i+'-'+(k+1))));
+$('#redo').onclick=()=>{for(let k=0;k<=l.quiz.length;k++)delete S.ans[i+'-'+k];render()};
+$('#essay').value=S.essay[i]||'';$('#essay').oninput=e=>{S.essay[i]=e.target.value;save()};
+$('#prev').disabled=!i;$('#next').disabled=i===L.length-1;$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);
+m.querySelectorAll('[data-hl]').forEach(paint)}
+const goBtn=i=>`<button data-go="${i}">Xem Bài ${i+1}</button>`;
+function library(){const m=$('#main'),T={doc:'Thư viện tài liệu',case:'Hồ sơ tình huống',study:'Nghiên cứu kinh điển',people:'Nhà nghiên cứu',time:'Dòng thời gian',card:'Thẻ ghi nhớ'};let h='';
+if(lib==='doc')h='<div class="cards">'+LIB.map(d=>`<article class="card"><small>${d[0]} · ${d[4]} · Liên quan bài ${d[5]}</small><h3>${d[1]}</h3><p>${d[2]}</p><a href="${d[3]}" target="_blank" rel="noopener">Mở tài liệu ↗</a></article>`).join('')+`</div><h3>Sách nên tìm ở thư viện hoặc nhà sách</h3><ul>${OFFLINE.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+if(lib==='case')h='<p class="sub">Các tình huống đều là hư cấu, dùng để luyện phân tích. Hãy tự trả lời trước khi mở gợi ý.</p><div class="cards">'+CASES.map(c=>`<article class="card"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol><details><summary>Gợi ý trả lời</summary><p>${c[3]}</p></details><p>${goBtn(c[4])}</p></article>`).join('')+'</div>';
+if(lib==='study')h='<div class="cards">'+STUDIES.map(x=>`<article class="card"><small>${x[1]}</small><h3>${x[0]}</h3><p><b>Cách làm:</b> ${x[2]}</p><p><b>Rút ra:</b> ${x[3]}</p><p><b>Lưu ý:</b> ${x[4]}</p></article>`).join('')+'</div>';
+if(lib==='people')h='<div class="cards">'+PEOPLE.map(x=>`<article class="card"><h3>${x[0]}</h3><small>${x[1]}</small><p>${x[2]}</p></article>`).join('')+'</div>';
+if(lib==='time')h='<ul class="tl">'+TIME.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')+'</ul>';
+if(lib==='card')h='<p class="sub">Bấm vào thẻ để lật.</p><div class="cards">'+TERMS.map((t,k)=>`<button class="flash" data-k="${k}">${t[0]}</button>`).join('')+'</div>';
+m.innerHTML=`<h2>Học liệu</h2><div class="tabs row">${Object.entries(T).map(([k,n])=>`<button data-l="${k}" aria-selected="${k===lib}">${n}</button>`).join('')}</div>${h}`;
+m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lib=b.dataset.l;library()});m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+m.querySelectorAll('.flash').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.textContent=TERMS[b.dataset.k][on?1:0]})}
+function plan(){const m=$('#main');m.innerHTML='<h2>Đề cương 8 tuần</h2><p class="sub">Mỗi tuần khoảng 3–4 giờ: đọc bài, tô ý chính, làm trắc nghiệm rồi viết tự luận.</p><div class="cards">'+PLAN.map(w=>`<section class="card"><small>${w[0]}</small><h3>${w[1]}</h3><p>Mục tiêu: ${w[2]}.</p><div class="row">${w[3].map(goBtn).join('')}</div></section>`).join('')+'</div>';m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))}
+function terms(){$('#main').innerHTML='<h2>Bảng thuật ngữ</h2><input type="search" id="tq" placeholder="Lọc thuật ngữ…" aria-label="Lọc thuật ngữ"><div class="tw" id="tt"></div>';const draw=()=>{const q=$('#tq').value.toLowerCase();$('#tt').innerHTML='<table><tr><th>Thuật ngữ</th><th>Giải nghĩa</th></tr>'+TERMS.filter(t=>t.join(' ').toLowerCase().includes(q)).map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')+'</table>'};$('#tq').oninput=draw;draw()}
+/* tô đánh dấu: lưu vị trí ký tự trong từng khối */
+function textNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);return a}
+function paint(el){el.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));el.normalize();
+(S.hl[el.dataset.hl]||[]).forEach(h=>{let pos=0;textNodes(el).forEach(n=>{const len=n.length,a=Math.max(h.s-pos,0),b=Math.min(h.e-pos,len);pos+=len;if(a>=b||!n.data.slice(a,b).trim())return;const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const m=document.createElement('mark');m.className=h.c;m.dataset.s=h.s;m.title='Bấm để bỏ đánh dấu';r.surroundContents(m)})})}
+let pending=[];
+function pick(){const sel=getSelection(),bar=$('#bar');pending=[];if(!sel.rangeCount||sel.isCollapsed){bar.hidden=true;return}
+const r=sel.getRangeAt(0);document.querySelectorAll('#main [data-hl]').forEach(el=>{let pos=0,s=null,e=null;textNodes(el).forEach(n=>{if(r.intersectsNode(n)){const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.length;if(b>a){if(s===null)s=pos+a;e=pos+b}}pos+=n.length});if(s!==null)pending.push({el,s,e,text:el.textContent.slice(s,e)})});
+if(!pending.length){bar.hidden=true;return}
+const box=r.getBoundingClientRect();bar.hidden=false;bar.style.left=Math.max(8,Math.min(box.left,innerWidth-140))+'px';bar.style.top=Math.max(8,Math.min(box.bottom+10,innerHeight-60))+'px'}
+document.addEventListener('selectionchange',pick);
+addEventListener('scroll',()=>{if(!$('#bar').hidden)pick()},{passive:true});
+$('#bar').addEventListener('pointerdown',e=>{e.preventDefault();const c=e.target.dataset.c;if(c)apply(c)});
+$('#bar').addEventListener('click',e=>{const c=e.target.dataset.c;if(c&&pending.length)apply(c)});
+function apply(c){pending.forEach(p=>{const k=p.el.dataset.hl;let list=S.hl[k]||[],s=p.s,e=p.e;list=list.filter(h=>{if(h.e<=s||h.s>=e)return true;s=Math.min(s,h.s);e=Math.max(e,h.e);return false});list.push({s,e,c,t:p.el.textContent.slice(s,e)});S.hl[k]=list;paint(p.el)});pending=[];getSelection().removeAllRanges();$('#bar').hidden=true;save();notes()}
+function unmark(k,s){S.hl[k]=(S.hl[k]||[]).filter(h=>h.s!==s);save();const el=document.querySelector(`[data-hl="${k}"]`);if(el)paint(el);notes()}
+$('#main').addEventListener('click',e=>{const m=e.target.closest('mark');if(m&&getSelection().isCollapsed)unmark(m.closest('[data-hl]').dataset.hl,+m.dataset.s)});
+
+function notes(){const t=$('#ntabs');t.innerHTML='';[['lesson','Ghi chú bài'],['all','Ghi chú chung'],['hl','Đã đánh dấu']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-selected',ntab===k);b.onclick=()=>{ntab=k;notes()};t.append(b)});
+const body=$('#nbody');body.innerHTML='';
+if(ntab!=='hl'){const key=ntab==='all'?'chung':S.cur;$('#nhint').textContent=(ntab==='all'?'Dùng cho mọi bài.':`Bài ${S.cur+1}.`)+' Tự lưu trên trình duyệt này.';const a=document.createElement('textarea');a.id='note';a.placeholder='Viết ghi chú của bạn…';a.value=S.note[key]||'';a.oninput=()=>{S.note[key]=a.value;save()};body.append(a)}
+else{$('#nhint').textContent='Các dòng bạn đã tô ở mọi bài.';Object.entries(S.hl).forEach(([k,list])=>list.forEach(h=>{const i=parseInt(k),d=document.createElement('div');d.className='saved';d.innerHTML=`<mark class="${h.c}"></mark><div class="row"><button>Bài ${i+1}</button><button>Xóa</button></div>`;d.querySelector('mark').textContent=h.t;const [go,del]=d.querySelectorAll('button');go.onclick=()=>{go(i)};del.onclick=()=>unmark(k,h.s);body.append(d)}));if(!body.children.length)body.innerHTML='<p class="sub">Chưa có gì. Hãy bôi đen một đoạn trong bài và chọn màu.</p>'}
+const all=document.createElement('button');all.textContent='Sao chép toàn bộ ghi chú';all.onclick=()=>{const txt=[...Object.entries(S.note).filter(x=>x[1]).map(([k,v])=>(k==='chung'?'Ghi chú chung':'Bài '+(+k+1))+':\n'+v),...Object.entries(S.hl).flatMap(([k,l])=>l.map(h=>`[Bài ${parseInt(k)+1}] ${h.t}`))].join('\n\n');navigator.clipboard.writeText(txt).then(()=>all.textContent='Đã sao chép',()=>{const a=document.createElement('textarea');a.value=txt;body.append(a);a.select()})};const row=document.createElement('div');row.className='row';row.append(all);body.append(row)}
+
+
+function render(){const learn=S.page==='learn';tabs();$('#left').hidden=!learn;$('#right').hidden=!learn||!S.notes;$('#tnote').hidden=!learn;$('#tnote').textContent=S.notes?'Ẩn ghi chú':'Hiện ghi chú';
+$('#grid').className='grid'+(S.page==='home'?' full home':!learn?' full':S.notes?'':' nonotes');
+({home,learn:lesson,lib:library,plan,terms}[S.page]||home)();if(learn){nav();notes()}progress();save()}
+$('#find').oninput=nav;
+$('#tnote').onclick=()=>{S.notes=!S.notes;render()};
+const size=d=>{S.fs=Math.min(19,Math.max(14,S.fs+d));document.documentElement.style.setProperty('--fs',S.fs+'px');save()};
+$('#small').onclick=()=>size(-1);$('#big').onclick=()=>size(1);size(0);
+$('#logo').onclick=()=>open_('home');
+render();
+</script>
+</body>
+</html>
